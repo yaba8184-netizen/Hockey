@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased;
+    background-image: radial-gradient(ellipse at 20% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(79, 70, 229, 0.06) 0%, transparent 60%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-xl;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium px-4 py-2 rounded-lg transition-all duration-200 border border-slate-700;
+  }
+
+  .btn-danger {
+    @apply bg-red-600/20 hover:bg-red-600/30 text-red-400 font-medium px-4 py-2 rounded-lg transition-all duration-200 border border-red-600/30;
+  }
+
+  .input {
+    @apply w-full bg-slate-800/80 border border-slate-700 text-slate-100 placeholder-slate-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-300 mb-1;
+  }
+
+  .badge-accepted {
+    @apply inline-flex items-center gap-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+  .badge-declined {
+    @apply inline-flex items-center gap-1 bg-red-500/10 text-red-400 border border-red-500/20 text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+  .badge-maybe {
+    @apply inline-flex items-center gap-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+  .badge-pending {
+    @apply inline-flex items-center gap-1 bg-slate-500/10 text-slate-400 border border-slate-500/20 text-xs px-2 py-0.5 rounded-full font-medium;
+  }
+}
+
+/* React Big Calendar overrides */
+.rbc-calendar {
+  @apply text-slate-300;
+  background: transparent !important;
+}
+.rbc-header {
+  @apply border-slate-800 text-slate-400 text-xs font-medium py-2 !important;
+}
+.rbc-month-view, .rbc-time-view, .rbc-agenda-view {
+  @apply border-slate-800 !important;
+}
+.rbc-day-bg {
+  @apply border-slate-800/50 !important;
+}
+.rbc-off-range-bg {
+  background: rgba(15, 23, 42, 0.5) !important;
+}
+.rbc-today {
+  background: rgba(99, 102, 241, 0.08) !important;
+}
+.rbc-event {
+  @apply bg-indigo-600 text-white text-xs rounded !important;
+}
+.rbc-event.rbc-selected {
+  @apply bg-indigo-500 !important;
+}
+.rbc-show-more {
+  @apply text-indigo-400 !important;
+}
+.rbc-toolbar button {
+  @apply text-slate-300 border-slate-700 hover:bg-slate-800 !important;
+}
+.rbc-toolbar button.rbc-active {
+  @apply bg-indigo-600 text-white border-indigo-600 !important;
+}
+.rbc-toolbar-label {
+  @apply text-slate-100 font-semibold !important;
+}
+.rbc-month-row {
+  @apply border-slate-800/50 !important;
+}
+.rbc-date-cell {
+  @apply text-slate-400 text-xs !important;
+}
+.rbc-date-cell.rbc-now {
+  @apply text-indigo-400 font-bold !important;
+}
